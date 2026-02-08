@@ -1,0 +1,36 @@
+{
+  "name": "PortNote",
+  "package": "xyz.mxue.portnote",
+  "description": "PortNote 为您提供了整个港口景观的清晰，有组织的视图。通过时尚的 Web 界面添加服务器和虚拟机，跨所有系统分配和记录端口使用情况，并在冲突发生前避免冲突。",
+  "homepage": "https://github.com/crocofied/PortNote",
+  "author": "crocofied",
+  "app_features": [],
+  "subdomain": "portnote",
+  "version": "0.0.1",
+  "iconPath": "logo.png",
+  "composePath": "docker-compose.yml",
+  "unsupported_platforms": [],
+  "lastRouteType": "from_compose",
+  "port_mappings": {
+    "portnote_3000_3000": {
+      "use": true,
+      "type": "http",
+      "path": "/",
+      "targetPath": "/"
+    }
+  },
+  "image_haedlessdev_portnote_latest": {
+    "originalImage": "haedlessdev/portnote:latest",
+    "pushTarget": "lazycat"
+  },
+  "image_haedlessdev_portnote-agent_latest": {
+    "originalImage": "haedlessdev/portnote-agent:latest",
+    "pushTarget": "none"
+  },
+  "image_postgres_17": {
+    "originalImage": "postgres:17",
+    "pushTarget": "none"
+  },
+  "portnotedb_volume_/var/lib/postgresql/data_action": "emptyDir",
+  "portnotedb_volume_/var/lib/postgresql/data_location": "app_data"
+}

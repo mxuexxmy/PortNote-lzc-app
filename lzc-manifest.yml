@@ -1,0 +1,41 @@
+lzc-sdk-version: "0.1"
+name: PortNote
+package: xyz.mxue.portnote
+version: 0.0.1
+description: PortNote 为您提供了整个港口景观的清晰，有组织的视图。通过时尚的 Web
+  界面添加服务器和虚拟机，跨所有系统分配和记录端口使用情况，并在冲突发生前避免冲突。
+homepage: https://github.com/crocofied/PortNote
+author: crocofied
+application:
+  subdomain: portnote
+  background_task: false
+  multi_instance: false
+  gpu_accel: false
+  kvm_accel: false
+  usb_accel: false
+  routes:
+    - /=http://portnote.xyz.mxue.portnote.lzcapp:3000/
+services:
+  portnote:
+    image: registry.lazycat.cloud/mxuexxmy/haedlessdev/portnote:f074cf5e933b9aca
+    user: root
+    environment:
+      - JWT_SECRET=PceudIDdO/Uxu7UZty5DfX4D45fKuK/GBn3G0v84aGI=
+      - USER_SECRET=HKNtLjwdxbRY6zAx7Ubw22u8/Wd/sXT9XpsCn/ntKzI=
+      - LOGIN_USERNAME=LazyCat
+      - LOGIN_PASSWORD=LazyCat
+      - DATABASE_URL=postgresql://postgres:postgres@portnotedb:5432/postgres
+  agent:
+    image: registry.lazycat.cloud/mxuexxmy/haedlessdev/portnote-agent:f3a8b7c57522cd27
+    user: root
+    environment:
+      - DATABASE_URL=postgresql://postgres:postgres@portnotedb:5432/postgres
+  portnotedb:
+    image: registry.lazycat.cloud/mxuexxmy/library/postgres:843c69368d9b1504
+    user: root
+    environment:
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=postgres
+      - POSTGRES_DB=postgres
+    binds:
+      - /lzcapp/var/data:/var/lib/postgresql/data

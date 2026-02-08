@@ -1,0 +1,26 @@
+services:
+  portnote:
+    image: haedlessdev/portnote:latest
+    ports:
+      - "3000:3000"
+    environment:
+      JWT_SECRET: PceudIDdO/Uxu7UZty5DfX4D45fKuK/GBn3G0v84aGI=
+      USER_SECRET: HKNtLjwdxbRY6zAx7Ubw22u8/Wd/sXT9XpsCn/ntKzI=
+      LOGIN_USERNAME: LazyCat
+      LOGIN_PASSWORD: LazyCat
+      DATABASE_URL: "postgresql://postgres:postgres@portnotedb:5432/postgres"
+  
+  agent:
+    image: haedlessdev/portnote-agent:latest
+    environment:
+      DATABASE_URL: "postgresql://postgres:postgres@portnotedb:5432/postgres"
+
+  portnotedb:
+    image: postgres:17
+    restart: always
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: postgres
+    volumes:
+      - ./postgres_data:/var/lib/postgresql/data
